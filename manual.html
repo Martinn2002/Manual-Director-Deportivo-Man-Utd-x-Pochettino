@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#121418">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Carrington | Manual deportivo</title>
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./assets/icon-192.png">
+<link rel="icon" href="./assets/icon-192.png">
+<link rel="stylesheet" href="./styles.css">
+<script src="./app.js" defer></script>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span><div><strong>CARRINGTON</strong><small>Manchester United · Director deportivo</small></div></div>
+</header>
+<nav class="nav" aria-label="Secciones"><a href="./index.html">Gestión deportiva</a>
+  <a href="#partido" class="active">Partido</a><a href="#tacticas">Tácticas</a><a href="#plantilla">Once</a><a href="#gestion">Gestión</a>
+</nav>
+<main class="wrap">
+<section id="partido">
+  <div class="intro"><div><p class="eyebrow">MANUAL DE TRABAJO</p><h1>Decisiones de partido.</h1><p>Elige el contexto del rival y prepara el equipo según el plan de Pochettino.</p></div><span class="live"><span></span> Modo carrera</span></div>
+  <div class="match-grid">
+    <form class="panel controls" id="match-form">
+      <h2>Preparación del encuentro</h2>
+      <fieldset><legend>Nivel del rival</legend><div class="segments">
+        <label><input type="radio" name="level" value="inferior"><span>Inferior</span></label>
+        <label><input type="radio" name="level" value="similar" checked><span>Similar</span></label>
+        <label><input type="radio" name="level" value="superior"><span>Superior</span></label>
+      </div></fieldset>
+      <label class="field" for="style">Estilo del rival</label>
+      <select id="style" name="style">
+        <option value="balanced">Equilibrado</option>
+        <option value="midfield">Dominio del mediocampo y posesión</option>
+        <option value="low">Bloque bajo</option>
+        <option value="transition">Transiciones peligrosas por el centro</option>
+        <option value="wide">Ataque por bandas</option>
+      </select>
+      <fieldset><legend>Días de descanso</legend><div class="segments">
+        <label><input type="radio" name="rest" value="2"><span>1–2</span></label>
+        <label><input type="radio" name="rest" value="3" checked><span>3</span></label>
+        <label><input type="radio" name="rest" value="4"><span>4</span></label>
+        <label><input type="radio" name="rest" value="5"><span>5+</span></label>
+      </div></fieldset>
+      <label class="field" for="competition">Tipo de partido</label>
+      <select id="competition" name="competition"><option value="league">Liga / competición europea</option><option value="cup">Copa nacional</option><option value="important">Partido clave / final / derbi</option></select>
+      <button type="reset" class="reset">Restablecer selección</button>
+    </form>
+    <article class="panel result" aria-live="polite" aria-atomic="true">
+      <p class="eyebrow">PLAN RECOMENDADO</p><div class="formation-line"><h2 id="formation">4-2-3-1</h2><span id="system-label" class="pill">Principal</span></div>
+      <div class="result-details"><div><small>Rotaciones</small><strong id="rotation">3–5 <em>cambios</em></strong></div><div><small>Línea defensiva</small><strong id="height">75<em>/100</em></strong></div><div><small>Creación</small><strong class="smaller">Pases cortos</strong></div><div><small>Enfoque</small><strong class="smaller">Alto</strong></div></div>
+      <div class="pitch" id="result-pitch" role="img" aria-label="Distribución de jugadores"></div>
+      <p id="reason" class="reason">Mantener la estructura habitual y aprovechar la creatividad del mediapunta.</p>
+      <a href="#tacticas" id="roles-link" class="action">Consultar roles y enfoques <span aria-hidden="true">→</span></a>
+    </article>
+  </div>
+</section>
+<section id="tacticas">
+  <div class="section-head"><h2>Libro táctico</h2><p>Dos sistemas, una misma identidad.</p></div>
+  <div class="tabs" role="group" aria-label="Formaciones"><button data-system="4231" class="tab selected" aria-pressed="true">4-2-3-1 · Principal</button><button data-system="433" class="tab" aria-pressed="false">4-3-3 · Alternativa</button></div>
+  <div class="tactic-grid panel">
+    <div class="tactic-visual"><div class="pitch large" id="tactic-pitch" role="img" aria-label="Distribución táctica"></div><div class="metric-chips"><span>Pases cortos</span><span>Presión alta</span><span id="tactic-line">Línea 75</span></div><p id="tactic-purpose"></p></div>
+    <div class="role-section"><h3 id="role-heading">Roles y enfoques</h3><div class="role-list" id="role-list"></div><p class="subnote" id="role-note"></p></div>
+  </div>
+  <div class="panel compact"><h3>Cuándo cambiar de sistema</h3><div class="rule-lines"><div><strong>4-2-3-1</strong><span>Rivales inferiores, similares o con bloque bajo.</span></div><div><strong>4-3-3</strong><span>Rivales superiores (salvo bloque bajo), dominio del centro o transiciones centrales peligrosas.</span></div></div><p class="subnote">La referencia es 70% / 30%, no una cuota. No cambies de sistema por jugar de visitante o por una sola derrota.</p></div>
+</section>
+<section id="plantilla">
+  <div class="section-head"><h2>Selección del once</h2><p>El rendimiento y la condición física están por encima de la media general.</p></div>
+  <div class="panel compact weights"><h3>Orden de prioridades</h3><div id="weights"></div></div>
+  <div class="two-col">
+    <article class="panel compact"><h3>Condición física</h3><div class="rule-lines">
+      <div><strong class="good">90–100%</strong><span>Disponible sin restricciones.</span></div><div><strong class="good">80–89%</strong><span>Puede ser titular.</span></div><div><strong class="warn">70–79%</strong><span>Preferentemente suplente.</span></div><div><strong class="bad">Menos de 70%</strong><span>Descanso.</span></div><div><strong>Tras lesión</strong><span>Incorporación progresiva.</span></div></div></article>
+    <article class="panel compact"><h3>Rendimiento reciente</h3><div class="rule-lines">
+      <div><strong class="good">7,5+</strong><span>Difícilmente pierde la titularidad.</span></div><div><strong class="good">7,0–7,49</strong><span>Buen rendimiento.</span></div><div><strong>6,5–6,99</strong><span>Mantener competencia.</span></div><div><strong class="warn">6,0–6,49</strong><span>Considerar rotación.</span></div><div><strong class="bad">Menos de 6,0</strong><span>Dar oportunidad al suplente.</span></div></div><p class="subnote">Usa los últimos cinco partidos si están disponibles. Tres partidos malos consecutivos justifican un cambio.</p></article>
+  </div>
+  <article class="panel compact"><h3>Rotaciones</h3><div class="rule-lines">
+  <div><strong>1–2 días</strong><span>5–7 cambios</span></div><div><strong>3 días</strong><span>3–5 cambios</span></div><div><strong>4 días</strong><span>1–3 cambios</span></div><div><strong>5+ días</strong><span>0–2 cambios</span></div><div><strong>Copa, división inferior</strong><span>6–8 cambios</span></div><div><strong>Final / derbi</strong><span>Mejor once disponible.</span></div></div><p class="subnote">Mantén continuidad en la pareja de centrales y el MCD. La condición física manda incluso en los partidos importantes.</p></article>
+</section>
+<section id="gestion">
+  <div class="section-head"><h2>Gestión del partido</h2><p>Intervenciones y reuniones durante la carrera.</p></div>
+  <article class="panel compact"><h3>Cambios durante el encuentro</h3><div class="timeline">
+    <div><time>60′</time><p><strong>Empate o derrota</strong><span>Si necesitamos ganar, cambia al atacante menos efectivo. Si vamos perdiendo, introduce un atacante fresco.</span></p></div>
+    <div><time>65′</time><p><strong>Ventaja de dos goles</strong><span>Dar minutos a suplentes y jóvenes.</span></p></div>
+    <div><time>70′</time><p><strong>Ventaja de un gol</strong><span>Reforzar el mediocampo si estamos sufriendo.</span></p></div>
+    <div><time>75′</time><p><strong>Vamos perdiendo</strong><span>Pasar a la táctica ofensiva: 4-2-3-1, contraataque, línea 95.</span></p></div>
+    <div><time>—</time><p><strong>Energía muy baja o amonestado en apuros</strong><span>Sustituir al jugador, independientemente de su media.</span></p></div>
+  </div><p class="subnote">En simulación rápida, deja que la CPU gestione los cambios. No repitas partidos por malos resultados. Variante conservadora: 4-2-3-1 equilibrado, línea 50.</p></article>
+  <article class="panel compact"><h3>Calendario de reuniones deportivas</h3><div class="rule-lines"><div><strong>Enero</strong><span>Mercado de invierno.</span></div><div><strong>Cierre del mercado</strong><span>Evaluar incorporaciones.</span></div><div><strong>Final de temporada</strong><span>Rendimiento y planificación.</span></div><div><strong>Pretemporada</strong><span>Objetivos y plantilla.</span></div><div><strong>5 partidos sin ganar</strong><span>Reunión por crisis deportiva.</span></div><div><strong>Oferta importante</strong><span>Decisión conjunta.</span></div></div></article>
+</section>
+<footer><strong>Martín Pérez × Mauricio Pochettino</strong><p>Guía no oficial para una carrera ficticia en FC 27. Las reglas son orientativas y los roles son aproximaciones; utiliza el enfoque disponible más cercano si el juego difiere.</p></footer>
+</main>
+</body>
+</html>
